@@ -11,17 +11,26 @@
 ## 特色功能
 ### 1.Agent MCP接口
 可以连接到Agent，让ai接管SSPA软件，把SKILL.MD扔给agent会自动配置。
+
 ![输入图片说明](demoimage/image2.png)
 
 ### 2.波形显示
 可以根据自己的帧结构设置波形所需要显示的位数，方便实际调试。
+
 ![输入图片说明](demoimage/image3.png)
 
 ### 3.配套虚拟串口软件
 如果需要生成虚拟串口，可以点击菜单栏直接生成。第一次添加会提示安装驱动，安装后方可添加虚拟串口对。
+
 ![输入图片说明](demoimage/image4.png)
 ![输入图片说明](demoimage/image5.png)
 ![输入图片说明](demoimage/image6.png)
+
+### 4.命令行模式
+特色命令行模式，方便linux下调试。
+
+![输入图片说明](demoimage/image7.png)
+
 
 ## 功能特性
 
