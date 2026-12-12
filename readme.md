@@ -5,6 +5,10 @@
 基于 Qt（Widgets + SerialPort）的跨平台串口调试工具，支持普通收发、Hex 收发、时间戳分包显示、多条目循环发送、文件发送、命令行终端模式、实时波形显示与内置虚拟串口管理。界面标题为「SSPA（硬件狗哥出品）」。
 
 ![输入图片说明](demoimage/image1.png)
+## 软件获取
+[软件获取BUG提交入口：](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzU2OTc4ODA4OA==&action=getalbum&album_id=4819945838157758466#wechat_redirect)
+
+
 ## 功能特性
 
 ### 串口管理
