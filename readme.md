@@ -8,6 +8,20 @@
 ## 软件获取
 [软件获取BUG提交入口：](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzU2OTc4ODA4OA==&action=getalbum&album_id=4819945838157758466#wechat_redirect)
 
+## 特色功能
+### 1.Agent MCP接口
+可以连接到Agent，让ai接管SSPA软件，把SKILL.MD扔给agent会自动配置。
+![输入图片说明](demoimage/image2.png)
+
+### 2.波形显示
+可以根据自己的帧结构设置波形所需要显示的位数，方便实际调试。
+![输入图片说明](demoimage/image3.png)
+
+### 3.配套虚拟串口软件
+如果需要生成虚拟串口，可以点击菜单栏直接生成。第一次添加会提示安装驱动，安装后方可添加虚拟串口对。
+![输入图片说明](demoimage/image4.png)
+![输入图片说明](demoimage/image5.png)
+![输入图片说明](demoimage/image6.png)
 
 ## 功能特性
 
@@ -229,3 +243,12 @@ cmake --build build --config Release
 - 单帧位段上限 64 位；帧头仅支持单字节十六进制值。
 - 接收缓存有上限（约 1MB），超长日志会被滚动裁剪。
 - 虚拟串口管理目前仅支持 Windows 平台，端口范围 `COM1 ~ COM50`，增删改需管理员权限（部分开启严格内核隔离 / Secure Boot 的系统可能拦截交叉签名驱动加载）。
+
+开源协议与第三方声明：
+SSPA 本体：GPL-3.0
+QCustomPlot 2.1.1：GPL-3.0-or-later
+Qt 5.15.2：LGPL-3.0 / GPL-3.0
+com0com 3.0.0.0 驱动：GPL-2.0-or-later
+https://sourceforge.net/projects/com0com/files/com0com/3.0.0.0/
+https://sourceforge.net/p/com0com/code/
+
