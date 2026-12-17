@@ -5,21 +5,29 @@
 基于 Qt（Widgets + SerialPort）的跨平台串口调试工具，支持普通收发、Hex 收发、时间戳分包显示、多条目循环发送、文件发送、命令行终端模式、实时波形显示与内置虚拟串口管理。界面标题为「SSPA（硬件狗哥出品）」。
 
 ![输入图片说明](demoimage/image1.png)
+
 ## 软件获取
+
 [软件获取BUG提交入口：](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=MzU2OTc4ODA4OA==&action=getalbum&album_id=4819945838157758466#wechat_redirect)
 
+**版本：V1.0.1**
+
 ## 特色功能
+
 ### 1.Agent MCP接口
+
 可以连接到Agent，让ai接管SSPA软件，把SKILL.MD扔给agent会自动配置。
 
 ![输入图片说明](demoimage/image2.png)
 
 ### 2.波形显示
+
 可以根据自己的帧结构设置波形所需要显示的位数，方便实际调试。
 
 ![输入图片说明](demoimage/image3.png)
 
 ### 3.配套虚拟串口软件
+
 如果需要生成虚拟串口，可以点击菜单栏直接生成。第一次添加会提示安装驱动，安装后方可添加虚拟串口对。
 
 ![输入图片说明](demoimage/image4.png)
@@ -27,10 +35,10 @@
 ![输入图片说明](demoimage/image6.png)
 
 ### 4.命令行模式
+
 特色命令行模式，方便linux下调试。
 
 ![输入图片说明](demoimage/image7.png)
-
 
 ## 功能特性
 
@@ -225,24 +233,24 @@ cmake --build build --config Release
 
 ## 项目结构
 
-| 路径 | 说明 |
-| --- | --- |
-| `main.cpp` | 程序入口，处理提权辅助模式、设置应用信息并启动主窗口 |
-| `mainwindow.h` / `mainwindow.cpp` | 主窗口业务逻辑：串口收发、多条目扩展发送、文件发送、命令行模式、波形解析与绘制、状态栏、配置读写、Logo 动效 |
-| `mainwindow.ui` | Qt Designer 界面定义（`widget_plot` 提升为 QCustomPlot） |
-| `virtualserialmanager.h` / `virtualserialmanager.cpp` | 原生 `com0com` 虚拟串口后端：双架构驱动释放、SetupAPI/ComDB 端口管理、HWGOGE 命名与制造商写入、单次提权常驻命名管道会话 |
-| `virtualserialdialog.h` / `virtualserialdialog.cpp` | 虚拟串口管理弹窗 UI（三分类串口树、三段操作区与扁平矢量图标） |
-| `vsp_helper_win.cpp` / `vsp_helper_x64.rc` | 零外部依赖的 64 位静态 Win32 辅助服务源码及图标/版本资源（供 32 位 `SSPA.exe` 在 64 位 Windows 上原生操作驱动） |
-| `agentbridge.h` / `agentbridge.cpp` | 内置本机 Agent 接口服务：MCP Streamable HTTP、HTTP REST API、OpenAPI 描述与 `--mcp-stdio` 桥接 |
-| `agentbridgedialog.h` / `agentbridgedialog.cpp` | 菜单栏「Agent接口」设置弹窗（启停、端口、Token、只读开关、一键复制配置与实时调用日志） |
-| `skills/sspa-serial/` | 提供给外部 AI Agent 使用的 Skill 说明（`SKILL.md`）与零依赖命令行工具（`scripts/sspa_cli.py`） |
-| `drivers/com0com/` | 内嵌的官方签名 `com0com` 3.0.0.0 `x64`/`x86` 驱动文件与 `vsp_helper_x64.exe` |
-| `app.rc` | Windows 资源脚本，把 `image/serial_icon.ico` 写入 exe |
-| `image/serial_icon.svg` / `.ico` | 应用图标（窗口、任务栏、桌面快捷方式） |
-| `third_party/qcustomplot/` | QCustomPlot 2.1.1 绘图库（GPLv3，许可证见 `GPL.txt`） |
-| `resources.qrc` | 资源文件，打包界面图片/图标以及内嵌 `com0com` 双架构驱动与 64 位辅助程序 |
-| `image/logo.jpg` | 界面 Logo |
-| `CMakeLists.txt` | Qt5/Qt6 自适应构建脚本，构建 `qcustomplot` 静态库并链接 Windows 驱动管理库 |
+| 路径                                                    | 说明                                                                             |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `main.cpp`                                            | 程序入口，处理提权辅助模式、设置应用信息并启动主窗口                                                     |
+| `mainwindow.h` / `mainwindow.cpp`                     | 主窗口业务逻辑：串口收发、多条目扩展发送、文件发送、命令行模式、波形解析与绘制、状态栏、配置读写、Logo 动效                       |
+| `mainwindow.ui`                                       | Qt Designer 界面定义（`widget_plot` 提升为 QCustomPlot）                                |
+| `virtualserialmanager.h` / `virtualserialmanager.cpp` | 原生 `com0com` 虚拟串口后端：双架构驱动释放、SetupAPI/ComDB 端口管理、HWGOGE 命名与制造商写入、单次提权常驻命名管道会话   |
+| `virtualserialdialog.h` / `virtualserialdialog.cpp`   | 虚拟串口管理弹窗 UI（三分类串口树、三段操作区与扁平矢量图标）                                               |
+| `vsp_helper_win.cpp` / `vsp_helper_x64.rc`            | 零外部依赖的 64 位静态 Win32 辅助服务源码及图标/版本资源（供 32 位 `SSPA.exe` 在 64 位 Windows 上原生操作驱动）   |
+| `agentbridge.h` / `agentbridge.cpp`                   | 内置本机 Agent 接口服务：MCP Streamable HTTP、HTTP REST API、OpenAPI 描述与 `--mcp-stdio` 桥接 |
+| `agentbridgedialog.h` / `agentbridgedialog.cpp`       | 菜单栏「Agent接口」设置弹窗（启停、端口、Token、只读开关、一键复制配置与实时调用日志）                               |
+| `skills/sspa-serial/`                                 | 提供给外部 AI Agent 使用的 Skill 说明（`SKILL.md`）与零依赖命令行工具（`scripts/sspa_cli.py`）        |
+| `drivers/com0com/`                                    | 内嵌的官方签名 `com0com` 3.0.0.0 `x64`/`x86` 驱动文件与 `vsp_helper_x64.exe`               |
+| `app.rc`                                              | Windows 资源脚本，把 `image/serial_icon.ico` 写入 exe                                  |
+| `image/serial_icon.svg` / `.ico`                      | 应用图标（窗口、任务栏、桌面快捷方式）                                                            |
+| `third_party/qcustomplot/`                            | QCustomPlot 2.1.1 绘图库（GPLv3，许可证见 `GPL.txt`）                                    |
+| `resources.qrc`                                       | 资源文件，打包界面图片/图标以及内嵌 `com0com` 双架构驱动与 64 位辅助程序                                   |
+| `image/logo.jpg`                                      | 界面 Logo                                                                        |
+| `CMakeLists.txt`                                      | Qt5/Qt6 自适应构建脚本，构建 `qcustomplot` 静态库并链接 Windows 驱动管理库                          |
 
 ## 已知限制
 
@@ -260,4 +268,3 @@ Qt 5.15.2：LGPL-3.0 / GPL-3.0
 com0com 3.0.0.0 驱动：GPL-2.0-or-later
 https://sourceforge.net/projects/com0com/files/com0com/3.0.0.0/
 https://sourceforge.net/p/com0com/code/
-
